@@ -22,7 +22,7 @@
       {%- if product.handle == settings.featured_book.handle -%}
         <p class="hero__subtitle">{{ settings.book_subtitle }}</p>
       {%- endif -%}
-      <p class="product__price">{% render 'price', product: product %}</p>
+      <p class="product__price" data-product-price>{% render 'price', product: product %}</p>
 
       {% render 'buy-form', product: product, section_id: section.id, show_buy_now: section.settings.show_buy_now %}
 

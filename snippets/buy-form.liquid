@@ -1,15 +1,18 @@
 {%- comment -%}
   Format picker + add to cart for the book.
   Params: product (required), section_id (required), show_buy_now (bool)
+  The format choices carry the name "id" so the picked one is what gets sent
+  when scripts are blocked. theme.js moves them to their own name and keeps
+  a hidden "id" in step, which is what the checkout buttons read.
 {%- endcomment -%}
 {%- liquid
   assign current = product.selected_or_first_available_variant
   assign form_id = 'buy-' | append: section_id
 -%}
 {%- form 'product', product, id: form_id, class: 'buy', data-buy-form: '' -%}
-  <input type="hidden" name="id" value="{{ current.id }}" data-variant-input>
-
-  {%- unless product.has_only_default_variant -%}
+  {%- if product.has_only_default_variant -%}
+    <input type="hidden" name="id" value="{{ current.id }}" data-variant-input>
+  {%- else -%}
     <fieldset class="formats">
       <legend class="label">{{ product.options.first | default: 'Format' }}</legend>
       <div class="formats__grid">
@@ -17,9 +20,10 @@
           <label class="format{% unless variant.available %} is-unavailable{% endunless %}">
             <input
               type="radio"
-              name="variant-{{ section_id }}"
+              name="id"
               value="{{ variant.id }}"
               data-price="{{ variant.price | money | escape }}"
+              data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"
               data-available="{{ variant.available }}"
               {% if variant.id == current.id %}checked{% endif %}
             >
@@ -31,7 +35,7 @@
         {%- endfor -%}
       </div>
     </fieldset>
-  {%- endunless -%}
+  {%- endif -%}
 
   <div class="buy__row">
     <button

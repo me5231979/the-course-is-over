@@ -19,7 +19,9 @@
 
       <div class="hero__ctas">
         {%- if book != blank and book.available -%}
-          <a class="btn btn--ember" href="{{ book.url }}">{{ section.settings.cta_buy }} &middot; {{ book.price | money }}</a>
+          {%- comment -%} book.price is the lowest price of any format, sold out or not. Use the first one people can buy, and open on it. {%- endcomment -%}
+          {%- assign buyable = book.variants | where: 'available' | first -%}
+          <a class="btn btn--ember" href="{{ buyable.url }}">{{ section.settings.cta_buy }} &middot; {{ buyable.price | money }}</a>
         {%- else -%}
           <a class="btn btn--ember" href="{{ section.settings.cta_soon_link | default: '#notify' }}">{{ section.settings.cta_soon }}</a>
         {%- endif -%}

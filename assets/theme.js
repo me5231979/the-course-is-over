@@ -23,7 +23,17 @@
 
   // Format picker + AJAX add to cart
   document.querySelectorAll('[data-buy-form]').forEach(function (form) {
+    var radios = form.querySelectorAll('input[type=radio][name=id]');
     var idInput = form.querySelector('[data-variant-input]');
+    if (!idInput) {
+      idInput = document.createElement('input');
+      idInput.type = 'hidden';
+      form.prepend(idInput);
+      radios.forEach(function (radio) { radio.name = 'format-' + form.id; });
+      idInput.name = 'id';
+    }
+    var scope = form.closest('.product__info');
+    var topPrice = scope && scope.querySelector('[data-product-price] .price');
     var button = form.querySelector('[data-add-button]');
     var status = form.querySelector('[data-buy-status]');
 
@@ -42,12 +52,32 @@
       } else {
         button.textContent = button.dataset.labelSoon;
       }
+      if (topPrice) {
+        topPrice.textContent = '';
+        if (radio.dataset.compare) {
+          var was = document.createElement('s');
+          was.className = 'price__compare';
+          was.textContent = radio.dataset.compare;
+          topPrice.append(was, ' ');
+        }
+        var now = document.createElement('span');
+        now.className = 'price__value';
+        now.textContent = radio.dataset.price;
+        topPrice.append(now);
+      }
       if (status) status.textContent = '';
     }
 
-    form.querySelectorAll('input[type=radio]').forEach(function (radio) {
+    function picked() {
+      return Array.prototype.find.call(radios, function (radio) { return radio.checked; });
+    }
+    function sync() { render(picked()); }
+    radios.forEach(function (radio) {
       radio.addEventListener('change', function () { render(radio); });
     });
+    // The browser can bring back an earlier choice after Back or a reload.
+    sync();
+    window.addEventListener('pageshow', sync);
 
     form.addEventListener('submit', function (event) {
       if (!window.fetch || event.submitter && event.submitter.name !== 'add') return;
@@ -74,7 +104,10 @@
         .catch(function (err) {
           if (status) status.textContent = (err && err.description) || 'Something went wrong. Try again.';
         })
-        .finally(function () { button.disabled = false; });
+        .finally(function () {
+          var radio = picked();
+          button.disabled = !!radio && radio.dataset.available !== 'true';
+        });
     });
   });
 })();
