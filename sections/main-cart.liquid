@@ -33,7 +33,7 @@
 
         {%- if settings.cart_notes -%}
           <label class="label" for="CartNote">{{ 'cart.note' | t }}</label>
-          <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+          <textarea id="CartNote" name="note" rows="3">{{ cart.note | escape }}</textarea>
         {%- endif -%}
 
         <div class="cart__summary">
