@@ -71,7 +71,18 @@ input[type=email], input[type=text], input[type=password], input[type=search], i
   font: 16px/1.4 var(--font-sans);
 }
 textarea { min-height: 140px; }
-input:focus, textarea:focus, select:focus { border-color: var(--ember); outline: none; }
+input:focus, textarea:focus, select:focus { border-color: var(--ember); }
+input[type=email]:focus-visible,
+input[type=text]:focus-visible,
+input[type=password]:focus-visible,
+input[type=search]:focus-visible,
+input[type=number]:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
 .form { display: grid; gap: .5rem; margin-top: 2rem; }
 .form .label { margin: 1rem 0 .25rem; }
 .form .btn { margin-top: 1.5rem; justify-self: start; }

@@ -48,3 +48,5 @@ All copy can be edited in the theme editor, so no code changes are needed.
 ```bash
 npx @shopify/theme-check-node .   # or: shopify theme check
 ```
+
+GitHub Actions also runs `shopify theme check` on every push and pull request. See `.github/workflows/theme-check.yml`.

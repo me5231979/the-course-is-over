@@ -9,16 +9,16 @@
       {%- else -%}
         {%- if form.errors -%}<div class="signup__error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
         <label class="label" for="ContactName">{{ 'contact.name' | t }}</label>
-        <input id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+        <input id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}">
         <label class="label" for="ContactEmail">{{ 'contact.email' | t }}</label>
-        <input id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+        <input id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}">
         <label class="label" for="ContactTopic">{{ 'contact.topic' | t }}</label>
         <select id="ContactTopic" name="contact[topic]">
           {%- assign topics = section.settings.topics | split: ',' -%}
           {%- for topic in topics -%}<option>{{ topic | strip }}</option>{%- endfor -%}
         </select>
         <label class="label" for="ContactBody">{{ 'contact.message' | t }}</label>
-        <textarea id="ContactBody" name="contact[body]" rows="6" required>{{ form.body }}</textarea>
+        <textarea id="ContactBody" name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea>
         <button class="btn btn--ember" type="submit">{{ 'contact.send' | t }}</button>
       {%- endif -%}
     {%- endform -%}
