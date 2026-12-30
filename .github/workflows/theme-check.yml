@@ -6,7 +6,6 @@ on:
 
 permissions:
   contents: read
-  checks: write
 
 jobs:
   theme-check:
@@ -14,9 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Theme Check
-        uses: shopify/theme-check-action@v2
+      - uses: actions/setup-node@v4
         with:
-          theme_root: '.'
-          token: ${{ github.token }}
-          base: ${{ github.event.pull_request.base.sha || github.event.repository.default_branch }}
+          node-version: 22
+      - name: Install Shopify CLI
+        run: npm install -g @shopify/cli@5.2.9
+      - name: Theme Check
+        run: shopify theme check --fail-level warning
